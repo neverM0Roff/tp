@@ -1,0 +1,53 @@
+from abc import ABC, abstractmethod
+
+class Atacker(ABC):
+    @abstractmethod
+    def atack(self, unit):
+        pass
+
+class Moveable(ABC):
+    @abstractmethod
+    def move(self, x, y):
+        pass
+
+
+class GameObject:
+    
+    def __init__(self, id, name, x, y):
+        self._id = id
+        self._name = name
+        self._x = x
+        self._y = y
+
+    def getId(self):
+        return self._id
+
+    def getName(self):
+        return self._name
+
+    def getX(self):
+        return self._x
+
+    def getY(self):
+        return self._y
+    
+class Unit(GameObject):
+
+    def __init__(self, id, name, x, y, hp):
+        super()__init__(self, id, name, x, y)
+        self._hp = hp
+    
+    def is_Alive(self):
+        return self._hp > 0 
+    
+    def getHp(self):
+        return float(self._hp)
+
+    def recieveDamage(self, damage):
+        return self._hp - damage
+
+class Archer(Unit, Atacker, Moveable):
+
+    def
+
+
