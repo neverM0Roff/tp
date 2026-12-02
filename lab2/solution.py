@@ -44,7 +44,7 @@ class Unit(GameObject):
         return float(self._hp)
 
     def recieveDamage(self, damage):
-        return self._hp - damage
+        self._hp -= damage
 
 class Archer(Unit, Atacker, Moveable):
 
