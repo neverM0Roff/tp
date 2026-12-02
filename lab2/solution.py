@@ -48,6 +48,10 @@ class Unit(GameObject):
 
 class Archer(Unit, Atacker, Moveable):
 
-    def
+    def __init__(self, id, name, x, y, hp, damage):
+        super()__init(self, id, name, x, y, hp)
+        self._damage = damage
+
+    def 
 
 
