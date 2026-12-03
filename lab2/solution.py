@@ -34,7 +34,7 @@ class GameObject:
 class Unit(GameObject):
 
     def __init__(self, id, name, x, y, hp):
-        super()__init__(self, id, name, x, y)
+        super().__init__(id, name, x, y)
         self._hp = hp
     
     def is_Alive(self):
@@ -49,9 +49,22 @@ class Unit(GameObject):
 class Archer(Unit, Atacker, Moveable):
 
     def __init__(self, id, name, x, y, hp, damage):
-        super()__init(self, id, name, x, y, hp)
+        super().__init__(id, name, x, y, hp)
         self._damage = damage
 
-    def 
+    def attack(self, unit):
+        unit.recieveDamage(self._damage)
+
+class Building(GameObject):
+
+    def __init__(self, id, name, x, y, hp, Built=False):
+        super().__init__(id, name, x, y, hp)
+        self._isBuilt = Built
+
+    def isBuilt(self):
+        return self._Built
+
+
+
 
 
