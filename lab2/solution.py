@@ -74,7 +74,10 @@ class Fort(Building, Atacker):
         unit.recieveDamage(self._damage)
 
 class MobileHouse(Building, Moveable):
-    pass
+    
+    def move(self, x, y):
+        self._x = x
+        self._y = y
 
 
 
