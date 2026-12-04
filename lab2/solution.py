@@ -57,14 +57,24 @@ class Archer(Unit, Atacker, Moveable):
 
 class Building(GameObject):
 
-    def __init__(self, id, name, x, y, hp, Built=False):
-        super().__init__(id, name, x, y, hp)
-        self._isBuilt = Built
+    def __init__(self, id, name, x, y, built=False):
+        super().__init__(id, name, x, y)
+        self._isBuilt = built
 
     def isBuilt(self):
-        return self._Built
+        return self._isBuilt
 
+class Fort(Building, Atacker):
 
+    def __init__(self, id, name, x, y, damage, built=False,):
+        super().__init__(id, name, x, y, built)
+        self._damage = damage
+
+    def attack(self, unit):
+        unit.recieveDamage(self._damage)
+
+class MobileHouse(Building, Moveable):
+    pass
 
 
 
