@@ -84,4 +84,11 @@ class PrintCreator(ReceiptCreator):
 receipt = " Шоколадка: сумма 110 рублей"
 create = SMSCreator()
 create.send(receipt)
-    
+
+create = EmailCreator()
+create.send(receipt)
+
+create = PrintCreator()
+create.send(receipt)
+
+print("--------------------------")
