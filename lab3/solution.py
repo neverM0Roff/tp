@@ -29,3 +29,55 @@ buyer2.buy_product("Шоколадка")
 
 print(buyer1 is buyer2)
 
+
+# Factory method
+# Выбор как получить чек после покупки: отправка по номеру телефона, на почту или же печать.
+
+from abc import ABC, abstractmethod
+
+class GetReceipt(ABC):
+    @abstractmethod
+    def send_receipt(self, way, receipt):
+        pass
+
+class SMSReceipt(GetReceipt):
+
+    def send_receipt(self, way, receipt):
+        print(f"Чек отправлен по SMS на номер {way} :{receipt}")
+
+class EmailReceipt(GetReceipt):
+
+    def send_receipt(self, way, receipt):
+        print(f"Чек отправлен на эл. почту {way} : {receipt}")
+
+class PrintReceipt(GetReceipt):
+
+    def send_receipt(self, way, receipt):
+        print(f"Чек напечатан : {receipt}")
+
+class ReceiptCreator(ABC):
+    @abstractmethod
+    def create_sender(self):
+        pass
+
+    def send(self, receipt):
+        sender = self.create_sender()
+        sender.send_receipt(receipt)
+
+class SMSCreator(ReceiptCreator):
+
+    def create_sender(self):
+        return SMSReceipt()
+
+class EmailCreator(ReceiptCreator):
+
+    def create_sender(self):
+        return EmailReceipt()
+
+class PrintCreator(ReceiptCreator):
+
+    def create_sender(self):
+        return PrintReceipt()
+
+
+    
