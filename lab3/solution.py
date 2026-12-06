@@ -186,3 +186,52 @@ process_purchase(factory, data)
 
 factory = PrinterFactory()
 process_purchase(factory, data)
+
+
+print("------------------------")
+
+# Builder
+# Создание мороженого по вкусам и подаче.
+
+class IceCream:
+
+    def __init__(self, flavor, container, topping):
+        self.flavor = flavor
+        self.container = container
+        self.topping = topping
+
+    def show(self):
+        print(f"Вкус: {self.flavor}")
+        print(f"Подача: {self.container}")
+        print(f"Добавка: {self.topping}")
+
+
+class IceCreamBuilder:
+
+    def __init__(self):
+        self.flavor = None
+        self.container = None
+        self.topping = None
+
+    def set_flavor(self, flavor):
+        self.flavor = flavor
+        return self
+
+    def set_container(self, container):
+        self.container = container
+        return self
+
+    def set_topping(self, topping):
+        self.topping = topping
+        return self
+
+    def build(self):
+        return IceCream(self.flavor, self.container, self.topping)
+
+builder = IceCreamBuilder()
+ice_cream = builder.set_flavor("Шоколадное") \
+                    .set_container("Рожок") \
+                    .set_topping("Орехи") \
+                    .build()
+
+ice_cream.show()
