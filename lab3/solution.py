@@ -92,3 +92,97 @@ create = PrintCreator()
 create.send(receipt)
 
 print("--------------------------")
+
+# Abstract factory
+# Теперь кроме получения чека мы получаем уведомление о чеке.
+
+from abc import ABC, abstractmethod
+
+class Receipt(ABC):
+    @abstractmethod
+    def send(self, data):
+        pass
+
+class Notification(ABC):
+    @abstractmethod
+    def notify(self):
+        pass
+
+class SMSReceipt(Receipt):
+    
+    def send(self, data):
+        print(f"Чек отправлен по SMS: {data}")
+
+class EmailReceipt(Receipt):
+    
+    def send(self, data):
+        print(f"Чек отправлен на Email: {data}")
+
+class PrintedReceipt(Receipt):
+    
+    def send(self, data):
+        print(f"Чек напечатан: {data}")
+
+class SMSNotification(Notification):
+    def notify(self):
+        print("SMS: Ваш чек готов!")
+
+class EmailNotification(Notification):
+    
+    def notify(self):
+        print("Email: Ваш чек готов!")
+
+class PrintNotification(Notification):
+    
+    def notify(self):
+        print("Принтер: Чек готов к выдаче!")
+
+class ReceiptSystemFactory(ABC):
+    @abstractmethod
+    def create_receipt(self):
+        pass
+
+    @abstractmethod
+    def create_notification(self):
+        pass
+
+class SMSFactory(ReceiptSystemFactory):
+    
+    def create_receipt(self):
+        return SMSReceipt()
+
+    def create_notification(self):
+        return SMSNotification()
+
+class EmailFactory(ReceiptSystemFactory):
+    
+    def create_receipt(self):
+        return EmailReceipt()
+
+    def create_notification(self):
+        return EmailNotification()
+
+class PrinterFactory(ReceiptSystemFactory):
+    
+    def create_receipt(self):
+        return PrintedReceipt()
+
+    def create_notification(self):
+        return PrintNotification()
+
+def process_purchase(factory, data):
+    receipt = factory.create_receipt()
+    notification = factory.create_notification()
+
+    receipt.send(data)
+    notification.notify()
+
+data = "Шоколадка, 110 руб."
+factory = EmailFactory()
+process_purchase(factory, data)
+
+factory = SMSFactory()
+process_purchase(factory, data)
+
+factory = PrinterFactory()
+process_purchase(factory, data)
