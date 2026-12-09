@@ -32,3 +32,46 @@ mechaniс.choose_tyres()
 
 mechaniс.strategy = Hard()
 mechaniс.choose_tyres()
+
+print("--------------------------------")
+
+#Chain of Responsibility
+#Та же тема про формулу 1. Болид участвует в гонке с 60 кругами, комплект шин можно поменять один раз.
+
+class Mechanic:
+
+    def __init__(self, next_=None):
+        self.next_ = next_
+
+    def tyres(self, laps):
+        if self.next_ is not None:
+            return self.next_.tyres(laps)
+        
+        return "Ну все, без шин значит"
+
+class Soft(Mechanic):
+
+    def tyres(self, laps):
+        if laps < 15:
+            return "Был поставлен мягкий комплект шин"
+        return super().tyres(laps)
+
+class Medium(Mechanic):
+
+    def tyres(self, laps):
+        if laps < 30:
+            return "Был поставлен средний комплект шин"
+        return super().tyres(laps)
+
+class Hard(Mechanic):
+
+    def tyres(self, laps):
+        if laps < 60:
+            return "Был поставлен жесткий комплект шин"
+        return super().tyres(laps)
+
+hard = Hard()
+medium = Medium(hard)
+soft = Soft(medium)
+print(soft.tyres(24))
+print(soft.tyres(59))
