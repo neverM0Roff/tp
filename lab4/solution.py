@@ -35,7 +35,7 @@ mechaniс.choose_tyres()
 
 print("--------------------------------")
 
-#Chain of Responsibility
+#Chain of Responsibility pattern
 #Та же тема про формулу 1. Болид участвует в гонке с 60 кругами, комплект шин можно поменять один раз.
 
 class Mechanic:
@@ -76,3 +76,44 @@ soft = Soft(medium)
 print(soft.tyres(24))
 print(soft.tyres(59))
 print(soft.tyres(60))
+
+print("---------------------------")
+
+# Iterator pattern
+# Обход трасс формулы 1, на которых еще не прошла гонка.
+
+class TrackIterator:
+
+    def __init__(self, tracks):
+        self.tracks = tracks
+        self.index = 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        while self.index < len(self.tracks):
+            track = self.tracks[self.index]
+            self.index += 1
+            if track["done"] == False:
+                return track["name"]
+
+        raise StopIteration
+
+class F1_Tracks:
+
+    def __init__(self):
+        self.tracks = [
+            {"name": "Monza", "done": True},
+            {"name": "Silverstone", "done": True},
+            {"name": "Monaco", "done": False},
+            {"name": "Suzuka", "done": False},
+            {"name": "Interlagos", "done": False}
+        ]
+
+    def __iter__(self):
+        return TrackIterator(self.tracks)
+
+calendar = F1_Tracks()
+for track in calendar:
+    print(track)
