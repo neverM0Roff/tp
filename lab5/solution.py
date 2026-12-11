@@ -36,4 +36,27 @@ print(proxy.information("Silverstone"))
 print("-------------------------------")
 
 # Adapter pattern
-#
+# Из миль в час в киллометры в час.
+
+class ExternalSensor:
+
+    def __init__(self, mph):
+        self.mph = mph
+
+    def speed_mph(self):
+        return self.mph
+
+class SpeedAdapter:
+
+    def __init__(self, sensor):
+        self.sensor = sensor
+
+    def speed_kmh(self):
+        return self.sensor.speed_mph() * 1.6
+
+def telemetry(sensor):
+    print(f"Скорость: {sensor.speed_kmh()} км/ч")
+
+sensor = ExternalSensor(200)
+adapter = SpeedAdapter(sensor)
+telemetry(adapter)
